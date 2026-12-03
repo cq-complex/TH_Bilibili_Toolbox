@@ -129,8 +129,10 @@ def open_qr_login(parent, session, new_session, headers, title, language, font, 
     handle_events()
 
 
-def prompt_cookie_login(parent, session, new_session, headers, title, language):
-    cookie = simpledialog.askstring(title, dialog_text(language,
+def prompt_cookie_login(parent, session, new_session, headers, title, language, *,
+                        ask_string=simpledialog.askstring, warn=messagebox.showwarning,
+                        info=messagebox.showinfo):
+    cookie = ask_string(title, dialog_text(language,
         "请输入 B 站 Cookie 中的 SESSDATA 字段。",
         "Enter the SESSDATA value from your Bilibili cookies.",
         "請輸入 B 站 Cookie 中的 SESSDATA 欄位。",
@@ -148,11 +150,11 @@ def prompt_cookie_login(parent, session, new_session, headers, title, language):
                 raise APIError("Not signed in")
             cookies = auth_cookies(login_session.cookies)
     except (OSError, ValueError):
-        messagebox.showwarning(title, dialog_text(language,
+        warn(title, dialog_text(language,
             "登录失败。", "Sign-in failed.", "登入失敗。",
         ), parent=parent)
         return
     apply_login(session, cookies)
-    messagebox.showinfo(title, dialog_text(language,
+    info(title, dialog_text(language,
         "登录成功。", "Signed in.", "登入成功。",
     ), parent=parent)

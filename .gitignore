@@ -136,3 +136,25 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+
+# Local builds, backups, and development state
+/local-backups/
+*.exe
+*.bak
+/.workbuddy/
+/.codex/
+/.agents/
+/.idea/
+/.vscode/
+/NotNecessary/
+.env.*
+
+# Toolbox user data and credentials
+User_*_Fans_Real-time_Data.txt
+login.cookies
+preferences.json
+followers/
+fan-logs/
+.login-*.tmp
+.preferences-*.tmp
+.snapshot-*.tmp

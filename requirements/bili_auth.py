@@ -54,7 +54,7 @@ def save_login(cookies):
     jar = MozillaCookieJar()
     for cookie in cookies:
         jar.set_cookie(cookie)
-    with NamedTemporaryFile(dir=LOGIN_FILE.parent, delete=False) as file:
+    with NamedTemporaryFile(dir=LOGIN_FILE.parent, prefix=".login-", suffix=".tmp", delete=False) as file:
         temp_path = Path(file.name)
     try:
         jar.save(str(temp_path), ignore_discard=True)

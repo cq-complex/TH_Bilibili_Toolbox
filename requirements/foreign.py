@@ -883,19 +883,19 @@ lang1 = {
     ),
 }
 thank = [
-    "感谢使用。\n程序开发者：CQ-COMPLEX\n欢迎各位对程序的进一步开发提出宝贵意见！",
-    "Thanks for using.\nProgram developer: CQ-COMPLEX\nWelcome everyone to provide valuable feedback on further development of the program!",
-    "謝謝使用。\n程式開發者：CQ-COMPLEX\n歡迎各位對程式的進一步開發提出寶貴意見！",
-    "ご利用いただきありがとうございます。\nプログラム開発者:CQ-COMPLEX\nプログラムのさらなる開発に関する貴重なフィードバックを提供する皆様を歓迎します! ",
-    "Vielen Dank für die Benutzung.\nProgrammentwickler: CQ-COMPLEX\nWir laden alle herzlich ein, wertvolles Feedback zur Weiterentwicklung des Programms zu geben!",
-    "Merci de l’utiliser.\nDéveloppeur du programme : CQ-COMPLEX\nNous invitons tout le monde à nous faire part de vos précieux commentaires sur le développement futur du programme !",
-    "ขอบคุณที่ใช้\nผู้พัฒนาโปรแกรม: CQ-COMPLEX\nยินดีต้อนรับทุกคนเพื่อให้ข้อเสนอแนะที่มีค่าเกี่ยวกับการพัฒนาโปรแกรมต่อไป!",
-    "이용해 주셔서 감사합니다.\n프로그램 개발자: CQ-COMPLEX\n프로그램의 추가 개발에 대한 귀중한 피드백을 제공하는 모든 사람을 환영합니다!",
-    "Спасибо за использование.\nРазработчик программы: CQ-COMPLEX\nПриглашаем всех оставить ценные отзывы о дальнейшем развитии программы!",
-    "Cảm ơn bạn đã sử dụng.\nNhà phát triển chương trình: CQ-COMPLEX\nChào mừng tất cả mọi người để cung cấp phản hồi có giá trị về sự phát triển hơn nữa của chương trình!",
-    "Obrigado por usar.\nDesenvolvedor de programas: CQ-COMPLEX\nBem-vindo a todos para fornecer feedback valioso sobre o desenvolvimento futuro do programa!",
-    "Gracias por usar.\nDesarrollador de programas: CQ-COMPLEX\n¡Bienvenidos a todos para que brinden comentarios valiosos sobre el desarrollo posterior del programa!",
-    "Terima kasih telah menggunakan.\nPengembang program: CQ-COMPLEX\nSelamat datang semua orang untuk memberikan umpan balik yang berharga tentang pengembangan lebih lanjut dari program ini!",
+    "感谢使用。\n程序开发者：TriHydrogen\n欢迎各位对程序的进一步开发提出宝贵意见！",
+    "Thanks for using.\nProgram developer: TriHydrogen\nWelcome everyone to provide valuable feedback on further development of the program!",
+    "謝謝使用。\n程式開發者：TriHydrogen\n歡迎各位對程式的進一步開發提出寶貴意見！",
+    "ご利用いただきありがとうございます。\nプログラム開発者:TriHydrogen\nプログラムのさらなる開発に関する貴重なフィードバックを提供する皆様を歓迎します! ",
+    "Vielen Dank für die Benutzung.\nProgrammentwickler: TriHydrogen\nWir laden alle herzlich ein, wertvolles Feedback zur Weiterentwicklung des Programms zu geben!",
+    "Merci de l’utiliser.\nDéveloppeur du programme : TriHydrogen\nNous invitons tout le monde à nous faire part de vos précieux commentaires sur le développement futur du programme !",
+    "ขอบคุณที่ใช้\nผู้พัฒนาโปรแกรม: TriHydrogen\nยินดีต้อนรับทุกคนเพื่อให้ข้อเสนอแนะที่มีค่าเกี่ยวกับการพัฒนาโปรแกรมต่อไป!",
+    "이용해 주셔서 감사합니다.\n프로그램 개발자: TriHydrogen\n프로그램의 추가 개발에 대한 귀중한 피드백을 제공하는 모든 사람을 환영합니다!",
+    "Спасибо за использование.\nРазработчик программы: TriHydrogen\nПриглашаем всех оставить ценные отзывы о дальнейшем развитии программы!",
+    "Cảm ơn bạn đã sử dụng.\nNhà phát triển chương trình: TriHydrogen\nChào mừng tất cả mọi người để cung cấp phản hồi có giá trị về sự phát triển hơn nữa của chương trình!",
+    "Obrigado por usar.\nDesenvolvedor de programas: TriHydrogen\nBem-vindo a todos para fornecer feedback valioso sobre o desenvolvimento futuro do programa!",
+    "Gracias por usar.\nDesarrollador de programas: TriHydrogen\n¡Bienvenidos a todos para que brinden comentarios valiosos sobre el desarrollo posterior del programa!",
+    "Terima kasih telah menggunakan.\nPengembang program: TriHydrogen\nSelamat datang semua orang untuk memberikan umpan balik yang berharga tentang pengembangan lebih lanjut dari program ini!",
 ]
 chooselang = (
     "请输入要选择的语言代号",
@@ -927,21 +927,49 @@ fonts = [
     ("HarmonyOS Sans", "Segoe UI", "Noto Sans SC Regular", "Noto Serif SC Regular"),
     ("HarmonyOS Sans", "Segoe UI", "Noto Sans SC Regular", "Noto Serif SC Regular"),
 ]
-choosefont = [
-    "选择字体系列：\n0:HarmonyOS Sans系列（不支持部分语言）\n1:Windows 默认字体\n2:Noto Sans系列\n-1:自定义\n注：Noto Sans/Serif系列字体只在Windows 11 26100.3476或更新版本自带，旧版本请上网下载并安装！",
-    "Choose the series of the fonts: \n0: HarmonyOS Sans series (Some languages are not supported)\n1: Windows Default Fonts\n2: Noto Sans Series\n-1:Custom\nNote: The Noto Sans/Serif font family is only pre-installed on Windows 11 version 26100.3476 or later. For older versions, please download and install it from the internet!",
-    "選擇字型系列：\n0:HarmonyOS Sans系列（不支援部分語言）\n1:Windows 預設字體\n2:Noto Sans系列\n-1:自定義\n註：Noto Sans/Serif系列字體只在Windows 11 26100.3476或更新版本內建，舊版本請上網下載並安裝！",
-    "フォントのシリーズを選択します。\n0: HarmonyOS Sansシリーズ(一部対応していない言語もあります)\n1: Windows の既定のフォント\n2: Noto Sansシリーズ\n-1: カスタマイズ\n注：Noto Sans/SerifシリーズはWindows 11 26100.3476以降にのみプリインストールされています。それ以前のバージョンでは、インターネットからダウンロードしてインストールしてください！",
-    "Wählen Sie die Serie der Schriftarten: \n0: HarmonyOS Sans-Serie (Einige Sprachen werden nicht unterstützt)\n1: Windows-Standardschriftarten\n2: Noto Sans-Serie\n-1: Anpassen\nHinweis: Die Schriftfamilie Noto Sans/Serif ist nur ab Windows 11 Version 26100.3476 vorinstalliert. Bei älteren Versionen laden Sie sie bitte aus dem Internet herunter und installieren sie!",
-    "Choisissez la série des polices : \n0: Série HarmonyOS Sans (certaines langues ne sont pas prises en charge)\n1: Polices Windows par défaut\n2: Série Noto Sans\n-1: Personnaliser\nRemarque : la famille Noto Sans/Serif n’est préinstallée qu’à partir de Windows 11 version 26100.3476. Pour les versions antérieures, veuillez la télécharger et l’installer depuis Internet !",
-    "เลือกชุดแบบอักษร: \n0: ชุด HarmonyOS Sans (บางภาษาไม่รองรับ)\n1: แบบอักษรเริ่มต้นของ Windows\n2: ชุด Noto Sans\n-1: ปรับแต่ง\nหมายเหตุ: ชุดแบบอักษร Noto Sans/Serif มีมาให้เฉพาะ Windows 11 เวอร์ชัน 26100.3476 ขึ้นไป สำหรับเวอร์ชันเก่ากว่า โปรดดาวน์โหลดและติดตั้งจากอินเทอร์เน็ต!",
-    "글꼴 시리즈를 선택하십시오. \n0: HarmonyOS Sans 시리즈(일부 언어는 지원되지 않음)\n1: Windows 기본 글꼴\n2: Noto Sans 시리즈\n-1: 사용자 지정\n참고: Noto Sans/Serif 글꼴군은 Windows 11 버전 26100.3476 이상에만 기본 포함되어 있습니다. 이전 버전에서는 인터넷에서 내려받아 설치하십시오!",
-    "Выберите серию шрифтов: \n0: Серия HarmonyOS Sans (некоторые языки не поддерживаются)\n1: Шрифты Windows по умолчанию\n2: Серия Noto Sans\n-1: Настроить\nПримечание: семейство шрифтов Noto Sans/Serif предустановлено только в Windows 11 версии 26100.3476 и новее. Для более старых версий скачайте и установите его из интернета!",
-    "Chọn bộ phông chữ: \n0: Bộ HarmonyOS Sans (một số ngôn ngữ không được hỗ trợ)\n1: Phông chữ mặc định của Windows\n2: Bộ Noto Sans\n-1: Tùy chỉnh\nLưu ý: bộ phông Noto Sans/Serif chỉ được cài sẵn trên Windows 11 phiên bản 26100.3476 trở lên. Với phiên bản cũ hơn, vui lòng tải và cài đặt từ Internet!",
-    "Escolha a série de tipos de letra: \n0: Série HarmonyOS Sans (alguns idiomas não são suportados)\n1: Tipos de letra predefinidos do Windows\n2: Série Noto Sans\n-1: Personalizar\nNota: a família Noto Sans/Serif só vem pré-instalada no Windows 11 versão 26100.3476 ou posterior. Em versões anteriores, transfira-a e instale-a a partir da Internet!",
-    "Elige la serie de fuentes: \n0: Serie HarmonyOS Sans (algunos idiomas no son compatibles)\n1: Fuentes predeterminadas de Windows\n2: Serie Noto Sans\n-1: Personalizar\nNota: la familia Noto Sans/Serif solo viene preinstalada en Windows 11 versión 26100.3476 o posterior. En versiones anteriores, descárgala e instálala desde Internet.",
-    "Pilih seri font: \n0: Seri HarmonyOS Sans (beberapa bahasa tidak didukung)\n1: Font bawaan Windows\n2: Seri Noto Sans\n-1: Sesuaikan\nCatatan: keluarga font Noto Sans/Serif hanya terpasang bawaan di Windows 11 versi 26100.3476 atau lebih baru. Untuk versi lama, silakan unduh dan pasang dari internet!",
-]
+font_options = (
+    ("HarmonyOS Sans 系列", "Windows 默认字体", "Noto Sans 系列（无衬线）", "Noto Serif 系列（衬线）", "自定义字体"),
+    ("HarmonyOS Sans family", "Windows default font", "Noto Sans family", "Noto Serif family", "Custom font"),
+    ("HarmonyOS Sans 系列", "Windows 預設字型", "Noto Sans 系列（無襯線）", "Noto Serif 系列（襯線）", "自訂字型"),
+    ("HarmonyOS Sans シリーズ", "Windows の既定フォント", "Noto Sans シリーズ", "Noto Serif シリーズ", "カスタムフォント"),
+    ("Schriftfamilie HarmonyOS Sans", "Windows-Standardschrift", "Schriftfamilie Noto Sans", "Schriftfamilie Noto Serif", "Benutzerdefinierte Schrift"),
+    ("Famille HarmonyOS Sans", "Police Windows par défaut", "Famille Noto Sans", "Famille Noto Serif", "Police personnalisée"),
+    ("ตระกูล HarmonyOS Sans", "แบบอักษรเริ่มต้นของ Windows", "ตระกูล Noto Sans", "ตระกูล Noto Serif", "แบบอักษรที่กำหนดเอง"),
+    ("HarmonyOS Sans 계열", "Windows 기본 글꼴", "Noto Sans 계열", "Noto Serif 계열", "사용자 지정 글꼴"),
+    ("Семейство HarmonyOS Sans", "Шрифт Windows по умолчанию", "Семейство Noto Sans", "Семейство Noto Serif", "Другой шрифт"),
+    ("Họ phông HarmonyOS Sans", "Phông chữ mặc định của Windows", "Họ phông Noto Sans", "Họ phông Noto Serif", "Phông chữ tùy chỉnh"),
+    ("Família HarmonyOS Sans", "Tipo de letra predefinido do Windows", "Família Noto Sans", "Família Noto Serif", "Tipo de letra personalizado"),
+    ("Familia HarmonyOS Sans", "Fuente predeterminada de Windows", "Familia Noto Sans", "Familia Noto Serif", "Fuente personalizada"),
+    ("Keluarga HarmonyOS Sans", "Font bawaan Windows", "Keluarga Noto Sans", "Keluarga Noto Serif", "Font khusus"),
+)
+_font_prompts = (
+    ("选择字体系列：",
+     "注：Noto Sans/Serif系列字体只在Windows 11 26100.3476或更新版本自带，旧版本请上网下载并安装！"),
+    ("Choose the series of the fonts:",
+     "Note: The Noto Sans/Serif font family is only pre-installed on Windows 11 version 26100.3476 or later. For older versions, please download and install it from the internet!"),
+    ("選擇字型系列：",
+     "註：Noto Sans/Serif系列字體只在Windows 11 26100.3476或更新版本內建，舊版本請上網下載並安裝！"),
+    ("フォントのシリーズを選択します。",
+     "注：Noto Sans/SerifシリーズはWindows 11 26100.3476以降にのみプリインストールされています。それ以前のバージョンでは、インターネットからダウンロードしてインストールしてください！"),
+    ("Wählen Sie die Serie der Schriftarten:",
+     "Hinweis: Die Schriftfamilie Noto Sans/Serif ist nur ab Windows 11 Version 26100.3476 vorinstalliert. Bei älteren Versionen laden Sie sie bitte aus dem Internet herunter und installieren sie!"),
+    ("Choisissez la série des polices :",
+     "Remarque : la famille Noto Sans/Serif n’est préinstallée qu’à partir de Windows 11 version 26100.3476. Pour les versions antérieures, veuillez la télécharger et l’installer depuis Internet !"),
+    ("เลือกชุดแบบอักษร:",
+     "หมายเหตุ: ชุดแบบอักษร Noto Sans/Serif มีมาให้เฉพาะ Windows 11 เวอร์ชัน 26100.3476 ขึ้นไป สำหรับเวอร์ชันเก่ากว่า โปรดดาวน์โหลดและติดตั้งจากอินเทอร์เน็ต!"),
+    ("글꼴 시리즈를 선택하십시오.",
+     "참고: Noto Sans/Serif 글꼴군은 Windows 11 버전 26100.3476 이상에만 기본 포함되어 있습니다. 이전 버전에서는 인터넷에서 내려받아 설치하십시오!"),
+    ("Выберите серию шрифтов:",
+     "Примечание: семейство шрифтов Noto Sans/Serif предустановлено только в Windows 11 версии 26100.3476 и новее. Для более старых версий скачайте и установите его из интернета!"),
+    ("Chọn bộ phông chữ:",
+     "Lưu ý: bộ phông Noto Sans/Serif chỉ được cài sẵn trên Windows 11 phiên bản 26100.3476 trở lên. Với phiên bản cũ hơn, vui lòng tải và cài đặt từ Internet!"),
+    ("Escolha a série de tipos de letra:",
+     "Nota: a família Noto Sans/Serif só vem pré-instalada no Windows 11 versão 26100.3476 ou posterior. Em versões anteriores, transfira-a e instale-a a partir da Internet!"),
+    ("Elige la serie de fuentes:",
+     "Nota: la familia Noto Sans/Serif solo viene preinstalada en Windows 11 versión 26100.3476 o posterior. En versiones anteriores, descárgala e instálala desde Internet."),
+    ("Pilih seri font:",
+     "Catatan: keluarga font Noto Sans/Serif hanya terpasang bawaan di Windows 11 versi 26100.3476 atau lebih baru. Untuk versi lama, silakan unduh dan pasang dari internet!"),
+)
 setfont = [
     "输入你想使用的字体名称（需要在电脑上安装，不保证可以使用）",
     "Enter the font name you want to use (it needs to be installed on your computer and cannot be guaranteed to be usable)",
@@ -956,6 +984,12 @@ setfont = [
     "Introduza o nome do tipo de letra que pretende utilizar (tem de estar instalado no seu computador e não é possível garantir que seja utilizável)",
     "Ingrese el nombre de la fuente que desea usar (debe estar instalado en su computadora y no se puede garantizar que se pueda usar)",
     "Masukkan nama font yang ingin Anda gunakan (perlu diinstal pada komputer Anda dan tidak dapat dijamin dapat digunakan)",
+]
+choosefont = [
+    f"{title}\n" + "\n".join(
+        f"{code}: {label}" for code, label in zip((0, 1, 2, 3, -1), options)
+    ) + "\n" + note
+    for (title, note), options in zip(_font_prompts, font_options)
 ]
 logmissing = [
     "更新日志文件丢失（lognew.py）",

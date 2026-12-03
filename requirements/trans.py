@@ -5,26 +5,16 @@ else:
     from requirements.openccc.opencc import OpenCC
 import tkinter
 
+CONVERSION_TYPES = ("hk2s", "s2hk", "s2t", "s2tw", "s2twp", "t2hk", "t2s", "t2tw", "tw2s", "tw2sp")
+
 
 def convert_text(text, conversion_type):
     return OpenCC(conversion_type).convert(text)
 
 
-def main():
+def main(parent=None):
     global do_conversion, trans_buttons, input_text, output_text, window
-    conversion_types = [
-        "hk2s",
-        "s2hk",
-        "s2t",
-        "s2tw",
-        "s2twp",
-        "t2hk",
-        "t2s",
-        "t2tw",
-        "tw2s",
-        "tw2sp",
-    ]
-    window = tkinter.Tk()
+    window = tkinter.Tk() if parent is None else tkinter.Toplevel(parent)
     input_text = tkinter.Text(window, height=50, width=70, font=("Dengxian", 10))
     input_text.pack(side="left")
     output_text = tkinter.Text(window, height=50, width=70, font=("Dengxian", 10))
@@ -38,7 +28,7 @@ def main():
         output_text.insert(tkinter.INSERT, convert_text(input_text.get("0.0", "end")[:-1], conversion_type))
         output_text.config(state="disabled")
 
-    for conv_type in conversion_types:
+    for conv_type in CONVERSION_TYPES:
         trans_buttons.append(tkinter.Button(window, text=conv_type, command=lambda type=conv_type: do_conversion(type)))
     for btn in trans_buttons:
         btn.pack()

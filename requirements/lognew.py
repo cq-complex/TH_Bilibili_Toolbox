@@ -1,6 +1,18 @@
 dll = [
     # 简体中文
-    """更新日志（v0.10.0及之后）
+    """更新日志
+1.0.0-alpha.4
+设置集中管理语言、字体、关于和更新日志。语言与字体改用按钮，支持 Noto Sans、Noto Serif 及系统字体预览。清除全部数据须经过三次带倒计时的确认。
+1.0.0-alpha.3
+恢复命令行模式（--cli），与图形界面共用功能菜单及账号状态，支持终端二维码、粉丝监控和简繁转换，并补上稍后再看列表。
+1.0.0-alpha.2
+将主程序拆分为 requirements 下的查询、视频、内容发现、账号、实用工具和系统界面等模块。旧入口仍可转发调用，并会提示将在 2.0.0 移除。
+1.0.0-alpha.1
+新增粉丝变动检索：比对两次采集的 UID，保存疑似新增及疑似取关或已手动移除的 UID，并提醒手动核对。
+修复主菜单多语言串位。“关于”新增可点击的 GitHub 项目地址，移除停止开发说明。
+1.0.0-alpha
+重做主界面布局，移除主题图片和停止维护弹窗，修正多语言文案与索引。
+“查询昵称是否可用”将在 1.1.0 版本彻底移除。
 v0.14.2
 统一解析 API 返回码，兼容旧响应格式，修复多个功能的 status_code 异常，并处理超时、HTTP 错误和无效响应。
 修复音频、主播、电磁力和直播签到的接口路径。评论改用分页接口，关闭粉丝监控窗口后会停止请求。
@@ -55,7 +67,19 @@ v0.10.0
 版本号规范化为x.y.z形式
 """,
     # 英语
-    """Update log (v0.10.0 and later)
+    """Changelog
+1.0.0-alpha.4
+Grouped language, font, About and Changelog under Settings. Added language and font pickers, Noto Sans and Noto Serif presets, installed-font previews and a three-step timed confirmation for clearing local data.
+1.0.0-alpha.3
+Restored console mode (--cli) with the shared toolbox menus and account session, terminal QR sign-in, follower monitoring, Chinese text conversion, and a working Watch Later list.
+1.0.0-alpha.2
+Split the main script into feature modules under requirements. Legacy entry points forward calls and warn that they will be removed in 2.0.0.
+1.0.0-alpha.1
+Compare collected follower UIDs and save possible new followers and users who may have unfollowed or been manually removed. Verify the results manually.
+Fix mixed-language menu labels. Add a clickable GitHub project link to About and remove the discontinued-development notice.
+1.0.0-alpha
+Redesign the home window, remove its banner image and maintenance notice, and correct localized text and language indexing.
+The nickname availability checker will be removed in version 1.1.0.
 v0.14.2
 Normalize API response codes, fix status_code errors, and handle timeouts, HTTP errors and invalid responses.
 Repair the audio, streamer, creator rating and live check-in endpoints. Use paginated comments and stop polling when the fan monitor closes.
@@ -110,7 +134,19 @@ Changed the font setting logic
 Normalized version numbers to the x.y.z format
 """,
     # 繁体中文
-    """更新日誌（v0.10.0及之後）
+    """更新日誌
+1.0.0-alpha.4
+設定集中管理語言、字型、關於和更新日誌。語言與字型改用按鈕，支援 Noto Sans、Noto Serif 及系統字型預覽。清除全部資料須經三次倒數確認。
+1.0.0-alpha.3
+恢復命令列模式（--cli），與圖形介面共用功能選單及帳號狀態，支援終端機 QR Code、粉絲監控及簡繁轉換，並補上稍後再看清單。
+1.0.0-alpha.2
+將主程式拆分成 requirements 下的功能模組。舊入口仍會轉呼叫，並提示將在 2.0.0 移除。
+1.0.0-alpha.1
+新增粉絲變動檢索：比對兩次收集的 UID，儲存疑似新增及疑似取消追蹤或已手動移除的 UID，並提醒手動確認。
+修正主選單語言錯位。「關於」新增可點擊的 GitHub 專案網址，移除停止開發說明。
+1.0.0-alpha
+重做主介面配置，移除主題圖片與停止維護提示，修正多語系文案與索引。
+「查詢暱稱是否可用」將在 1.1.0 版本完全移除。
 v0.14.2
 統一解析 API 回傳碼，相容舊格式，修復 status_code 例外，並處理逾時、HTTP 錯誤和無效回應。
 修正音訊、直播主、電磁力及直播簽到的 API 路徑。留言改用分頁 API，關閉粉絲監控視窗後會停止請求。
@@ -165,7 +201,19 @@ v0.10.0
 版本號規範化為x.y.z形式
 """,
     # 日语
-    """更新ログ（v0.10.0以降）
+    """更新ログ
+1.0.0-alpha.4
+言語、フォント、バージョン情報、更新ログを設定にまとめました。ボタン式の選択、Noto Sans／Serif、インストール済みフォントのプレビュー、データ消去前のカウントダウン付き三段階確認を追加しました。
+1.0.0-alpha.3
+コマンドラインモード（--cli）を復活させました。機能メニューとログイン状態を共有し、QR ログインや「後で見る」一覧に対応しました。
+1.0.0-alpha.2
+メインスクリプトを requirements 配下の機能別モジュールに分割しました。旧入口は呼び出しを転送し、2.0.0 での削除を警告します。
+1.0.0-alpha.1
+フォロワーの UID を比較し、新規・フォロー解除・手動削除の候補を保存します。結果は手動でご確認ください。
+メニューの言語の混在を修正し、「プログラムについて」に GitHub リンクを追加して開発停止の記述を削除しました。
+1.0.0-alpha
+メイン画面を再設計し、画像と旧通知を削除しました。翻訳と表示言語を修正しました。
+ニックネームの使用可否を確認する機能はバージョン 1.1.0 で廃止されます。
 v0.14.2
 APIの応答コードの処理を統一し、旧形式と異常応答に対応しました。
 音声・配信者などのAPIを修正し、コメントのページ表示とファン数監視の終了処理を改善しました。
@@ -220,7 +268,19 @@ v0.10.0
 バージョン番号を x.y.z 形式に正規化
 """,
     # 德语
-    """Änderungsprotokoll (v0.10.0 und höher)
+    """Änderungsprotokoll
+1.0.0-alpha.4
+Sprache, Schrift, Programminformationen und Änderungsprotokoll sind jetzt in den Einstellungen. Die Auswahl erfolgt per Schaltfläche. Noto Sans und Noto Serif, die Vorschau installierter Schriften sowie drei zeitverzögerte Bestätigungen beim Löschen wurden ergänzt.
+1.0.0-alpha.3
+Konsolenmodus (--cli) wieder eingeführt. Beide Modi teilen sich Menüs und Anmeldung. QR-Anmeldung im Terminal und die Später-ansehen-Liste werden unterstützt.
+1.0.0-alpha.2
+Das Hauptskript wurde in Funktionsmodule unter requirements aufgeteilt. Alte Einstiegspunkte leiten Aufrufe weiter und warnen vor ihrer Entfernung in 2.0.0.
+1.0.0-alpha.1
+Erfasste Follower-UIDs vergleichen und mögliche Zu- und Abgänge, einschließlich manuell entfernter Follower, zur Prüfung speichern.
+Falsche Menüsprachen korrigiert. Der Infodialog enthält einen GitHub-Link und keinen Hinweis auf einen Entwicklungsstopp mehr.
+1.0.0-alpha
+Das Hauptfenster wurde neu gestaltet. Bild und alter Hinweis wurden entfernt, die Sprachtexte korrigiert.
+Die Prüfung der Spitznamen-Verfügbarkeit wird in Version 1.1.0 entfernt.
 v0.14.2
 API-Rückgabecodes werden einheitlich verarbeitet. Zeitüberschreitungen und ungültige Antworten werden abgefangen.
 Mehrere Endpunkte wurden korrigiert. Kommentare werden seitenweise geladen und die Fanüberwachung endet beim Schließen.
@@ -275,7 +335,19 @@ Logik für die Schriftarteneinstellung geändert
 Versionsnummern auf das Format x.y.z normalisiert
 """,
     # 法语
-    """Journal des mises à jour (v0.10.0 et versions ultérieures)
+    """Journal des mises à jour
+1.0.0-alpha.4
+Les paramètres regroupent la langue, la police, les informations du programme et le journal. Ajout de boutons de sélection, des familles Noto Sans et Noto Serif, de l’aperçu des polices installées et de trois confirmations temporisées avant l’effacement.
+1.0.0-alpha.3
+Le mode console (--cli) revient avec les mêmes menus et la même session. Il prend en charge la connexion QR dans le terminal et la liste À regarder plus tard.
+1.0.0-alpha.2
+Le script principal est réparti en modules sous requirements. Les anciens points d’entrée redirigent les appels et signalent leur suppression en 2.0.0.
+1.0.0-alpha.1
+Compare les UID collectés et enregistre les nouveaux abonnés possibles et les comptes qui ont pu se désabonner ou être retirés manuellement. Vérifiez les résultats.
+Correction des langues du menu. Ajout du lien GitHub et retrait de l’avis d’arrêt du développement dans la fenêtre À propos.
+1.0.0-alpha
+La fenêtre principale a été remaniée. L’image et l’ancien avis ont été retirés, et les traductions corrigées.
+La vérification de la disponibilité d’un pseudonyme sera supprimée dans la version 1.1.0.
 v0.14.2
 Les codes de réponse de l’API sont traités de manière uniforme, y compris les erreurs et les délais dépassés.
 Plusieurs points d’accès ont été corrigés. Les commentaires sont paginés et le suivi des abonnés s’arrête à la fermeture.
@@ -330,7 +402,19 @@ Modification de la logique de réglage des polices
 Normalisation des numéros de version au format x.y.z
 """,
     # 泰语
-    """บันทึกการอัปเดต (v0.10.0 เป็นต้นไป)
+    """บันทึกการอัปเดต
+1.0.0-alpha.4
+รวมภาษา แบบอักษร ข้อมูลโปรแกรม และบันทึกการอัปเดตไว้ในการตั้งค่า เพิ่มปุ่มเลือก Noto Sans และ Noto Serif ตัวอย่างแบบอักษรที่ติดตั้ง และการยืนยันแบบนับถอยหลังสามครั้งก่อนล้างข้อมูล
+1.0.0-alpha.3
+นำโหมดบรรทัดคำสั่ง (--cli) กลับมา ใช้เมนูและสถานะเข้าสู่ระบบร่วมกับหน้าต่าง รองรับ QR ในเทอร์มินัลและรายการดูภายหลัง
+1.0.0-alpha.2
+แยกสคริปต์หลักเป็นโมดูลใน requirements จุดเรียกใช้เดิมยังส่งต่อการเรียกและแจ้งว่าจะถูกนำออกใน 2.0.0
+1.0.0-alpha.1
+เปรียบเทียบ UID ผู้ติดตามที่รวบรวมไว้และบันทึกรายการที่อาจติดตามใหม่ เลิกติดตาม หรือถูกลบด้วยตนเองเพื่อให้ตรวจสอบ
+แก้ไขภาษาในเมนู เพิ่มลิงก์ GitHub และนำประกาศหยุดพัฒนาออกจากหน้าเกี่ยวกับ
+1.0.0-alpha
+ปรับหน้าหลัก นำภาพและข้อความแจ้งเตือนเดิมออก และแก้ไขข้อความหลายภาษา
+ฟังก์ชันตรวจสอบชื่อเล่นจะถูกนำออกในเวอร์ชัน 1.1.0
 v0.14.2
 ปรับการอ่านรหัสตอบกลับ API ให้เป็นแบบเดียวกันและรองรับข้อผิดพลาด
 แก้ไขปลายทาง API หลายรายการ เปลี่ยนเป็นการโหลดความคิดเห็นแบบแบ่งหน้า และหยุดตรวจสอบผู้ติดตามเมื่อปิดหน้าต่าง
@@ -385,7 +469,19 @@ v0.10.0
 ปรับรูปแบบหมายเลขเวอร์ชันให้เป็น x.y.z
 """,
     # 韩语
-    """업데이트 로그(v0.10.0 이상)
+    """업데이트 로그
+1.0.0-alpha.4
+언어, 글꼴, 프로그램 정보, 업데이트 로그를 설정에 모았습니다. 선택 버튼, Noto Sans 및 Noto Serif, 설치된 글꼴 미리 보기, 데이터 삭제 전 대기 시간이 있는 3단계 확인을 추가했습니다.
+1.0.0-alpha.3
+명령줄 모드(--cli)를 복원했습니다. 기능 메뉴와 로그인 상태를 공유하고 터미널 QR 로그인과 나중에 보기 목록을 지원합니다.
+1.0.0-alpha.2
+메인 스크립트를 requirements의 기능별 모듈로 분리했습니다. 기존 진입점은 호출을 전달하며 2.0.0에서 제거된다고 알립니다.
+1.0.0-alpha.1
+수집한 팔로워 UID를 비교해 신규 팔로워와 언팔로우 또는 수동 삭제 후보를 저장합니다. 결과는 직접 확인해 주세요.
+메뉴 언어를 수정하고 정보 창에 GitHub 링크를 추가했으며 개발 중단 안내를 삭제했습니다.
+1.0.0-alpha
+메인 화면을 재설계하고 이미지와 이전 알림을 제거했습니다. 언어별 문구를 수정했습니다.
+닉네임 사용 가능 여부 확인 기능은 1.1.0 버전에서 제거됩니다.
 v0.14.2
 API 응답 코드 처리를 통일하고 오류와 시간 초과를 처리합니다.
 여러 API 경로를 수정하고 댓글 페이지를 지원합니다. 창을 닫으면 팬 수 모니터링이 중지됩니다.
@@ -440,7 +536,19 @@ v0.10.0
 버전 번호를 x.y.z 형식으로 정규화
 """,
     # 俄语
-    """Журнал обновлений (v0.10.0 и новее)
+    """Журнал обновлений
+1.0.0-alpha.4
+Язык, шрифт, сведения о программе и журнал объединены в настройках. Добавлены кнопки выбора, Noto Sans и Noto Serif, просмотр установленных шрифтов и трёхэтапное подтверждение удаления с отсчётом времени.
+1.0.0-alpha.3
+Возвращён консольный режим (--cli) с общими меню и сеансом входа. Поддерживаются QR-вход в терминале и список «Смотреть позже».
+1.0.0-alpha.2
+Главный скрипт разделён на модули в requirements. Старые точки входа перенаправляют вызовы и предупреждают об удалении в 2.0.0.
+1.0.0-alpha.1
+Сравниваются собранные UID подписчиков и сохраняются возможные новые подписки, отписки и ручные удаления для проверки.
+Исправлены подписи меню. В окне «О программе» добавлена ссылка на GitHub и удалено сообщение о прекращении разработки.
+1.0.0-alpha
+Переработано главное окно, удалены изображение и прежнее уведомление, исправлены переводы.
+Проверка доступности никнейма будет удалена в версии 1.1.0.
 v0.14.2
 Унифицирована обработка кодов API, ошибок и тайм-аутов.
 Исправлены несколько API-адресов. Комментарии загружаются по страницам, а мониторинг подписчиков прекращается при закрытии окна.
@@ -495,7 +603,19 @@ v0.10.0
 Номера версий приведены к формату x.y.z
 """,
     # 越南语
-    """Nhật ký cập nhật (v0.10.0 trở lên)
+    """Nhật ký cập nhật
+1.0.0-alpha.4
+Gộp ngôn ngữ, phông chữ, thông tin chương trình và nhật ký vào Cài đặt. Thêm nút chọn, Noto Sans và Noto Serif, bản xem trước phông chữ đã cài và ba lần xác nhận có đếm ngược trước khi xóa dữ liệu.
+1.0.0-alpha.3
+Khôi phục chế độ dòng lệnh (--cli) dùng chung menu và phiên đăng nhập, hỗ trợ mã QR trong thiết bị đầu cuối và danh sách Xem sau.
+1.0.0-alpha.2
+Tách tập lệnh chính thành các mô-đun trong requirements. Các điểm vào cũ chuyển tiếp lời gọi và cảnh báo sẽ bị xóa trong 2.0.0.
+1.0.0-alpha.1
+So sánh UID người theo dõi đã thu thập. Lưu các trường hợp có thể mới theo dõi, hủy theo dõi hoặc bị xóa thủ công để kiểm tra.
+Sửa ngôn ngữ menu. Thêm liên kết GitHub và bỏ thông báo ngừng phát triển trong mục Giới thiệu.
+1.0.0-alpha
+Thiết kế lại cửa sổ chính, bỏ ảnh và thông báo cũ, đồng thời sửa văn bản bản địa hóa.
+Tính năng kiểm tra biệt danh khả dụng sẽ bị xóa trong phiên bản 1.1.0.
 v0.14.2
 Thống nhất cách đọc mã phản hồi API và xử lý lỗi hoặc hết thời gian chờ.
 Sửa một số API, phân trang bình luận và dừng theo dõi người hâm mộ khi đóng cửa sổ.
@@ -550,7 +670,19 @@ Thay đổi logic cài đặt phông chữ
 Chuẩn hóa số phiên bản sang định dạng x.y.z
 """,
     # 葡萄牙语
-    """Registros de atualização (v0.10.0 e posteriores)
+    """Registo de alterações
+1.0.0-alpha.4
+O idioma, o tipo de letra, as informações do programa e o registo foram reunidos nas definições. Foram adicionados botões de seleção, Noto Sans e Noto Serif, pré-visualização e três confirmações temporizadas para apagar dados.
+1.0.0-alpha.3
+O modo de consola (--cli) voltou com menus e sessão partilhados. Suporta início de sessão por QR no terminal e a lista Ver mais tarde.
+1.0.0-alpha.2
+Divide o script principal em módulos em requirements. Os pontos de entrada antigos encaminham chamadas e avisam que serão removidos na versão 2.0.0.
+1.0.0-alpha.1
+Compara os UID recolhidos e guarda possíveis novos seguidores, cancelamentos ou remoções manuais para verificação.
+Corrige o idioma dos menus. Adiciona a ligação ao GitHub e retira o aviso de fim do desenvolvimento na janela Sobre.
+1.0.0-alpha
+A janela principal foi renovada. A imagem e o aviso anterior foram removidos e as traduções corrigidas.
+A verificação de disponibilidade da alcunha será removida na versão 1.1.0.
 v0.14.2
 Os códigos de resposta da API são tratados de forma uniforme, incluindo erros e tempos limite.
 Foram corrigidos vários endpoints. Os comentários são paginados e a monitorização dos seguidores termina ao fechar a janela.
@@ -605,7 +737,19 @@ Lógica de configuração de fonte alterada
 Números de versão normalizados para o formato x.y.z
 """,
     # 西班牙语
-    """Registros de actualización (v0.10.0 y posteriores)
+    """Registro de cambios
+1.0.0-alpha.4
+El idioma, la fuente, la información del programa y el registro se agruparon en Configuración. Se añadieron botones de selección, Noto Sans y Noto Serif, vistas previas de fuentes instaladas y tres confirmaciones con cuenta atrás para borrar los datos.
+1.0.0-alpha.3
+Vuelve el modo de consola (--cli), que comparte menús y sesión. Admite el inicio por QR en la terminal y la lista Ver más tarde.
+1.0.0-alpha.2
+Divide el script principal en módulos en requirements. Los puntos de entrada antiguos reenvían las llamadas y avisan de su eliminación en 2.0.0.
+1.0.0-alpha.1
+Compara los UID recopilados y guarda posibles nuevos seguidores, bajas o eliminaciones manuales para su verificación.
+Corrige el idioma de los menús. Añade el enlace a GitHub y quita el aviso de fin del desarrollo en Acerca de.
+1.0.0-alpha
+Se rediseñó la ventana principal, se retiraron la imagen y el aviso anterior y se corrigieron las traducciones.
+La comprobación de disponibilidad de apodos se eliminará en la versión 1.1.0.
 v0.14.2
 Se unificó el tratamiento de los códigos de respuesta de la API, los errores y los tiempos de espera.
 Se corrigieron varios endpoints, se paginaron los comentarios y el seguimiento de seguidores se detiene al cerrar la ventana.
@@ -660,7 +804,19 @@ Cambio en la lógica de configuración de la fuente
 Números de versión normalizados al formato x.y.z
 """,
     # 印度尼西亚语
-    """Log pembaruan (v0.10.0 dan yang lebih baru)
+    """Log pembaruan
+1.0.0-alpha.4
+Bahasa, font, informasi program, dan log pembaruan kini tersedia di Pengaturan. Ditambahkan tombol pilihan, Noto Sans dan Noto Serif, pratinjau font terpasang, serta tiga konfirmasi dengan hitung mundur untuk menghapus data.
+1.0.0-alpha.3
+Mode konsol (--cli) kembali dengan menu dan sesi masuk bersama. Mendukung masuk melalui QR di terminal dan daftar Tonton nanti.
+1.0.0-alpha.2
+Skrip utama dipisah menjadi modul di requirements. Titik masuk lama meneruskan panggilan dan memperingatkan bahwa titik tersebut akan dihapus pada 2.0.0.
+1.0.0-alpha.1
+Membandingkan UID yang dikumpulkan dan menyimpan kemungkinan pengikut baru, berhenti mengikuti, atau dihapus secara manual untuk diperiksa.
+Memperbaiki bahasa menu, menambah tautan GitHub, dan menghapus pemberitahuan penghentian pengembangan dari dialog Tentang.
+1.0.0-alpha
+Jendela utama didesain ulang. Gambar dan pemberitahuan lama dihapus, dan terjemahan diperbaiki.
+Pemeriksa ketersediaan nama panggilan akan dihapus pada versi 1.1.0.
 v0.14.2
 Kode respons API kini diproses secara seragam, termasuk saat terjadi galat atau waktu tunggu habis.
 Beberapa endpoint telah diperbaiki. Komentar dimuat per halaman dan pemantauan pengikut berhenti saat jendela ditutup.
@@ -715,6 +871,12 @@ Mengubah logika pengaturan font
 Nomor versi dinormalisasi ke format x.y.z
 """,
 ]
+if __package__:
+    from .changelog_history import historical_logs
+
+    dll = [recent.rstrip() + "\n\n" + early for recent, early in zip(dll, historical_logs())]
+
+
 if __name__ == "__main__":
     import time
 

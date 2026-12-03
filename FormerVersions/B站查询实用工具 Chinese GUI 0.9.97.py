@@ -1,0 +1,725 @@
+#当前代码总行数：716
+#如果程序直接运行时，无法正常运行，请下载安装requests插件，并且检查
+import tkinter.messagebox
+import tkinter.simpledialog
+import requests as rq
+import time
+import UsersEgg
+from webbrowser import open as wopen
+from Wbi import *
+from avbv import *
+version='V0.9.97 Test'
+from log import *
+loading=tkinter.Tk()
+info=tkinter.messagebox.showinfo
+warn=tkinter.messagebox.showwarning
+err=tkinter.messagebox.showerror
+askoc=tkinter.messagebox.askokcancel
+ipt=tkinter.simpledialog.askstring
+ipti=tkinter.simpledialog.askinteger
+btn=tkinter.Button
+ist=tkinter.INSERT
+db=tkinter.DISABLED
+requests=rq.session()
+label=tkinter.Label
+label()
+ttl='B站查询实用工具 by 辰浅 '+version
+def outpt():
+    global otyp
+    otyp=tkinter.Tk()
+    otyp.title(ttl)
+    global edt
+    edt=tkinter.Text(otyp,height=50,width=100)
+    edt.pack()
+    bcanc=btn(otyp,text='确定',command=otyp.destroy)
+    bcanc.pack()
+def md1():
+    uid=ipti(title=ttl,prompt='输入B站UID->')
+    if uid==None:
+        return None
+    ero=0
+    uid=str(uid)
+    url='https://space.bilibili.com/'+uid
+    url3='https://api.vc.bilibili.com/account/v1/user/cards?uids='+uid
+    page3=requests.get(url3)
+    soup3=page3.json()
+    code=soup3["code"]
+    if code!=0:
+        ero=1
+        ertxt=soup3['message']
+    elif len(soup3['data'])==0:
+        ero=1
+        ertxt='请求成功，但用户信息为空'
+    else:
+        data=soup3['data'][0]
+        nm=data["name"]
+        sx=data["sex"]
+        ban=data["silence"]
+        lv=str(data["level"])
+        sign=data["sign"]
+        if ban==0:
+            ban='正常'
+        elif ban==1:
+            ban='被封禁'
+        vipsit=data['vip']['label']['text']
+        if vipsit=='':
+            vipsit='<未开通大会员或已过期>'
+        offic=data['official']['role']
+        offict=data['official']['title']
+        birth=data['birthday']
+        if birth<0:
+            birthday='无生日数据'
+        else:
+            birthday=time.strftime('%Y-%m-%d',time.localtime(birth))
+        if offic==0:
+            offic='未认证'
+        elif 1<=offic<=2 or 7<=offic<=9:
+            offic='个人认证：'
+        elif 3<=offic<=6:
+            offic='机构认证：'
+        offic+=offict
+    url2='https://api.bilibili.com/x/relation/stat?vmid='+uid
+    page2=requests.get(url2)
+    soup2=page2.json()
+    code2=soup2['code']
+    if code2!=0:
+        ero=2
+        ertxt2=soup2['message']
+    else:
+        fans=str(soup2['data']['follower']) # 在API中获取信息
+        follow=str(soup2['data']['following'])
+    if ero==0:
+        messg='用户名：'+nm+'\nUID：'+uid+'\n性别：'+sx+'\n大会员状态：'+vipsit \
+                +'\n认证状态：'+offic+'\n账号状态：'+ban+'\n粉丝数：'+fans+'\n关注数：'+follow \
+                +'\n签名：\n'+sign+'\n等级：'+lv+'\n生日：'+birthday+'\nB站空间：'+url
+        try:
+            messg+='\n'+UsersEgg.eggd[int(uid)]
+        except Exception:
+            pass
+        info(title=ttl,message=messg)
+    elif ero==1:
+        messg='由于 '+ertxt+'('+str(code)+')，只获取到以下信息：\nUID：'+uid+'\n粉丝数：'+fans+'\n关注数：'+follow \
+                +'\nB站空间：'+url
+        warn(title=ttl,message=messg)
+    else:
+        messg='由于 '+ertxt+'('+str(code)+')和 '+ertxt2+'('+str(code2)+')，信息获取失败！'
+        err(title=ttl,message=messg)
+def md2():
+    name=ipt(title=ttl,prompt='输入一个昵称检查可用性->')
+    back='-2'
+    url='https://passport.bilibili.com/web/generic/check/nickname?nickName='+name
+    pg=requests.get(url)
+    soup=pg.json()
+    codes=soup["code"]
+    if codes==0:
+        info(title=ttl,message='昵称可用')
+    else:
+        msg=soup["message"]
+        err(title=ttl,message='昵称不可用\n原因: '+msg+'('+str(codes)+')')
+def md3():
+    vid=ipt(title=ttl,prompt='输入B站视频av号或BV号或者链接（不加av或BV按av号算，链接目前只支持BV）->')
+    if vid==None:
+        return None
+    lvid2=['av','BV','bv']
+    if vid[:4]=='http':
+        try:
+            vid=vid[vid.index('BV'):][:12]
+        except Exception:
+            vid='ytdb'
+    while vid!=None and vid[0:2] not in lvid2 and vid[0:1] not in lvid1 and vid not in lvid1:
+        warn(title=ttl,message='请重新输入')
+        vid=ipt(title=ttl,prompt='输入B站视频av号或BV号或者链接（不加av或BV按av号算，链接目前只支持BV）->')
+        if vid[:4]=='http':
+            try:
+                vid=vid[vid.index('BV'):][:12]
+            except Exception:
+                vid='ytdb'
+    else:
+        if vid==None:
+            return None
+        if vid[0:2]=='av' or vid[0:2]=='BV' or vid[0:2]=='bv':
+            url='https://www.bilibili.com/video/'+vid
+        elif vid[0:1] in lvid1:
+            url='https://www.bilibili.com/video/av'+vid
+        if vid[0:2]=='av':
+            avid=vid[2:]
+            url2='https://api.bilibili.com/x/web-interface/view?aid='+avid
+            page2=requests.get(url2)
+            soup2=page2.json()
+        elif vid[0:1] in lvid1:
+            avid=vid
+            url2='https://api.bilibili.com/x/web-interface/view?aid='+vid
+            page2=requests.get(url2)
+            soup2=page2.json()
+        elif vid[0:2]=='BV' or vid[0:2]=='bv':
+            url3='https://api.bilibili.com/x/web-interface/view?bvid='+vid
+            page3=requests.get(url3)
+            soup2=page3.json()
+        code=soup2["code"]
+        if code!=0:
+            msge=soup2['message']
+            if msge=='啥都木有':
+                msge='视频不存在'
+            warn(title=ttl,message='由于 '+msge+'('+str(code)+') ，信息获取失败！')
+        else:
+            data2=soup2['data']
+            vid=data2["bvid"]
+            avid=data2["aid"]
+            evaluate=data2["desc"]
+            tit=data2["title"]
+            dura='%02d:%02d'%divmod(data2['duration'],60)
+            stat2=data2['stat']
+            info(title=ttl,message='标题：'+tit+'\nav号：av'+str(avid)+'\nBV号：'+vid+'\n简介：\n'+evaluate.replace('\\r','') \
+                +'\n播放量：'+str(stat2["view"])+'\n弹幕数量：'+str(stat2["danmaku"]) \
+                +'\n评论数量：'+str(stat2["reply"])+'\n点赞数量：'+str(stat2["like"]) \
+                +'\n收藏数量：'+str(stat2["favorite"])+'\n投币数量：'+str(stat2["coin"])+'\n视频时长：'+dura \
+                +'\nUP主昵称：'+data2['owner']["name"]+'\nUP主UID：'+str(data2['owner']["mid"]) \
+                +'\n视频链接：https://www.bilibili.com/video/av'+str(avid)+'\nUP主空间：https://space.bilibili.com/'+str(data2['owner']["mid"]))
+def md4():
+    cid=ipt(title=ttl,prompt='输入B站专栏cv号->').lower()
+    while cid!=None and cid[0:2]!='cv' and cid[0:1] not in lvid1 and cid not in lvid1:
+        warn(title=ttl,message='请重新输入')
+        cid=ipt(title=ttl,prompt='输入B站专栏cv号->')
+    else:
+        if cid==None:
+            return None
+        if cid[0:2]=='cv':
+            cid=cid[2:]
+        elif cid[0:1] in lvid1:
+            cid=cid
+        url2='https://api.bilibili.com/x/article/viewinfo?id='+cid
+        page2=requests.get(url2)
+        soup2=page2.json()
+        code=soup2["code"]
+        if code!=0:
+            msge=soup2['message']
+            warn(title=ttl,message='由于 '+msge+'('+str(code)+') ，信息获取失败！')
+        else:
+            data=soup2['data']
+            stat=data['stats']
+            tit=data["title"]
+            view=stat["view"]
+            favo=stat["favorite"]
+            like=stat["like"]
+            authid=data["mid"]
+            auth=data["author_name"]
+            reply=stat["reply"]
+            coin=stat["coin"]
+            info(title=ttl,message='标题：'+tit+'\nCV号：cv'+str(cid)+'\n阅读量：'+str(view)+'\n评论数量：'+str(reply) \
+                +'\n点赞数量：'+str(like)+'\n投币数量：'+str(coin)+'\n收藏数量：'+str(favo)+'\nUP主名称：'+auth \
+                +'\nUP主UID：'+str(authid) \
+                +'\n专栏网站：https://www.bilibili.com/read/cv'+str(cid)+'\nUP主空间：https://space.bilibili.com/'+str(authid))
+def md05():
+    bid=ipt(title=ttl,prompt='输入B站番剧ss/ep/md代码（请加前缀用以区分）->')
+    bid=bid.lower()
+    bangumid=['ss','md','ep']
+    while bid[0:2] not in bangumid and bid!=None:
+        warn(title=ttl,message='请重新输入')
+        bid=ipt(title=ttl,prompt='输入B站番剧ss/ep/md代码（请加前缀用以区分）->')
+    if bid==None:
+        return None
+    else:
+        bid=bid.lower()
+        if bid[0:2]=='ss':
+            bid=bid[2:]
+            tpe=1
+            codm=0
+        elif bid[0:2]=='ep':
+            bid=bid[2:]
+            tpe=2
+            codm=0
+        elif bid[0:2]=='md':
+            mid=bid[2:]
+            url3='http://api.bilibili.com/pgc/review/user?media_id='+mid
+            page3=requests.get(url3)
+            soup3=page3.json()
+            codm=soup3['code']
+            if codm!=0:
+                errt1=soup3['message']
+            else:
+                resultm=soup3['result']['media']
+                bid=resultm['season_id']
+                tpe=1
+        if codm!=0:
+            warn(title=ttl,message='由于 '+errt1+'('+str(codm)+') ，信息获取失败！')
+        else:
+            if tpe==1:
+                url2='http://api.bilibili.com/pgc/view/web/season?season_id='+str(bid)
+            elif tpe==2:
+                url2='https://api.bilibili.com/pgc/view/web/season?ep_id='+str(bid)
+            page2=requests.get(url2)
+            soup2=page2.json()
+            code=soup2['code']
+            msge=soup2['message']
+            if code!=0:
+                warn(title=ttl,message='由于 '+msge+'('+str(code)+') ，信息获取失败！')
+            else:
+                resl=soup2['result']
+                eva=resl["evaluate"]
+                tit=resl["title"]
+                stat=resl['stat']
+                view=stat["views"]
+                fav=stat["favorites"]
+                coin=stat["coins"]
+                dmk=stat["danmakus"]
+                mid=resl["media_id"]
+                styles=resl['styles']
+                style=''
+                for i in styles:
+                    style+=(i+'  ')
+                actors=resl['actors']
+                try:
+                    sc=resl['rating']["score"]
+                except Exception:
+                    sc='<暂无评分>'
+                tot=resl["total"]
+                region=resl['areas'][0]['name']
+                if tot==-1:
+                    tot='<未完结>'
+                info(title=ttl,message='标题：'+tit+'\nss号：'+str(bid)+'\nmd号：'+str(mid)+'\n简介：\n'+eva+'\n评分：'+str(sc) \
+                        +'\n风格：'+style+'\n配音演员列表：\n['+actors+']\n地区：'+region \
+                        +'\n总集数：'+str(tot)+'\n播放量：'+str(view)+'\n弹幕数量：'+str(dmk)+'\n追番人数：'+str(fav)+'\n投币数量：' \
+                        +str(coin))
+def md6():
+    vid=ipti(title=ttl,prompt='输入B站视频AV号(不加av)->')
+    if vid==None:
+        return None
+    try:
+        bvid=av2bv(vid)
+    except Exception:
+        warn(title=ttl,message='AV号非法!')
+    else:
+        info(title=ttl,message='BV号：BV'+str(bvid))
+def md7():
+    vid=ipt(title=ttl,prompt='输入B站视频BV号->')
+    if vid==None:
+        return None
+    lvid2=['BV','bv']
+    while vid[0:2] not in lvid2:
+        warn(title=ttl,message='请重新输入')
+        vid=ipt(title=ttl,prompt='输入B站视频BV号->')
+    else:
+        if vid==None:
+            return None
+        try:
+            avid=bv2av(vid[2:])
+        except Exception:
+            warn(title=ttl,message='BV号非法!')
+        else:
+            info(title=ttl,message='av号：'+str(avid))
+def md8():
+    info(title=ttl,message='格式：\nID, 图片网址, 图片名称\n点击确定开始，网站输出在一个窗口中')
+    url='http://app.bilibili.com/x/v2/splash/brand/list?appkey=1d8b6e7d45233436&ts=0&sign=78a89e153cd6231a4a4d55013aa063ce'
+    page=requests.get(url)
+    soup=page.json()
+    ls=soup['data']['list']
+    outpt()
+    for i in ls:
+        ids=str(i['id'])
+        thumb=i['thumb']
+        thumb_name=i['thumb_name']
+        edt.insert(ist,ids+', '+thumb+', '+thumb_name+'\n')
+    edt.configure(state=db)
+def md9():
+    vid=ipt(title=ttl,prompt='输入B站视频av号->')
+    if vid==None:
+        return None
+    while vid!=None and vid[0:1] not in lvid1 and vid not in lvid1:
+        warn(title=ttl,message='请重新输入')
+        vid=ipt(title=ttl,prompt='输入B站视频av号->')
+    else:
+        if vid==None:
+            return None
+        sor=ipti(title=ttl,prompt='输入评论排序方式：\n0/3：按热度\n1：按热度+时间\n2：按时间')
+        pn=ipti(title=ttl,prompt='输入评论页码数，每页固定15个评论->')
+        url2='https://api.bilibili.com/x/v2/reply/main?type=1&ps=15&next='+str(pn)+'&mode='+str(sor)+'&oid='+vid
+        page2=requests.get(url2)
+        soup2=page2.json()
+        code=soup2['code']
+        if code!=0:
+            msge=soup2['message']
+            warn(title=ttl,message='获取失败！原因：'+msge+'('+str(code)+')')
+        else:
+            outpt()
+            rpls=soup2['data']['replies']
+            for i in rpls:
+                mbe=i['member']
+                ct=i['content']
+                uid=i["mid"]
+                uname=mbe['uname']
+                sex=mbe["sex"]
+                sign=mbe["sign"]
+                msg=ct["message"]
+                rpl=i["replies"]
+                edt.insert(ist,'评论者UID：'+str(uid)+'\n评论者昵称：'+uname+'\n评论者性别：'+sex+'\n评论者用户签名：'+sign+'\n评论内容：'+msg+'\n回复内容：')
+                if rpl!=None:
+                    edt.insert(ist,'[')
+                    k=0
+                    for n in rpl:
+                        k+=1
+                        mber=n["member"]
+                        uid=n["mid"]
+                        uname=mber["uname"]
+                        sex=mber["sex"]
+                        sign=mber["sign"]
+                        ctr=n['content']
+                        msg=ctr["message"]
+                        tme=n['reply_control']["time_desc"]
+                        edt.insert(ist,'回复者'+str(k)+'：(\n回复者UID：'+str(uid)+'\n回复者昵称：'+uname+'\n回复者性别：'+sex+'\n回复者用户签名：'+sign+'\n回复内容：'+msg+'\n回复发布时间：'+tme+')\n')
+                    edt.insert(ist,']\n')
+                else:
+                    edt.insert(ist,'暂无回复\n')
+                tme=i['reply_control']["time_desc"]
+                edt.insert(ist,'主评论发布时间：'+tme)
+                edt.insert(ist,'\n————————————————————\n')
+            edt.configure(state=db)
+def md10():
+    info(title=ttl,message='正在开发，敬请期待')
+def md11():
+    page=requests.get('https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword=114514')
+    soup=page.json()
+    if soup['code']==-412:
+        warn(title=ttl,message=soup['message']+'，请先登录！！！')
+    elif soup['code']!=0:
+        warn(title=ttl,message='出现错误：'+soup['message']+'('+str(soup['code'])+')')
+    else:
+        searkey=ipt(title=ttl,prompt='输入你要搜索的内容->')
+        pge=ipti(title=ttl,prompt='输入搜索内容页码（一页20个）->')
+        url2='https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword='+searkey+'&page='+str(pge)
+        odrl={0:'totalrank',1:'click',2:'pubdate',3:'dm',4:'stow',5:'scores',None:'totalrank'}
+        odri=ipti(title=ttl,prompt='输入排序方式：\n0:综合排序（默认）\n1:最多点击\n2:最新发布\n3:最多弹幕\n4:最多收藏\n5:最多评论')
+        try:
+            odr=odrl[odri]
+        except Exception:
+            odr=odrl[0]
+        dura=ipti(title=ttl,prompt='输入视频时长：\n0:全部（默认）\n1:10min以下\n2:10-30min\n3:30-60min\n4:60min以上')
+        if dura==None or not 0<=dura<=4:
+            dura=0
+        url2+='&order='+odr+'&duration'+str(dura)
+        page2=requests.get(url2)
+        soup2=page2.json()
+        try:
+            resl=soup2['data']['result']
+        except Exception:
+            warn(title=ttl,message='无结果')
+        else:
+            outpt()
+            for i in resl:
+                uname=i['author']
+                uid=str(i['mid'])
+                titl=i['title']
+                titl=titl.replace('<em class="keyword">','[[[').replace('</em>',']]]')
+                avid=str(i['aid'])
+                bvid=i['bvid']
+                urls='https://www.bilibili.com/video/'+bvid
+                dura=i['duration']
+                tpn=i['typename']
+                tpid=i['typeid']
+                play=str(i['play'])
+                like=str(i['like'])
+                favo=str(i['favorites'])
+                tag=i['tag']
+                edt.insert(ist,'视频标题：'+titl+'\n视频AV号：av'+avid+'\n视频BV号：'+bvid+'\n视频标签：'+tag+'\n视频时长：'+dura \
+                           +'\n视频分区；id：'+tpn+'；'+tpid+'播放量：'+play+'点赞量：'+like+'收藏量：'+favo+'\n视频链接：'+urls \
+                            +'\nUP主昵称；UID：'+uname+'；'+uid)
+                edt.insert(ist,'\n————————————————————————————————————————————————\n')
+            edt.configure(state=db)
+def md12():
+    info(title=ttl,message='正在开发，敬请期待')
+def md13():
+    while True:
+        vid=ipt(title=ttl,prompt='输入B站视频av号或BV号或者链接（不加av或BV按av号算，链接目前只支持BV，每次都有可能不一样）->')
+        if vid==None:
+            return None
+        lvid2=['av','BV','bv']
+        if vid[:4]=='http':
+            try:
+                vid=vid[vid.index('BV'):][:12]
+            except Exception:
+                vid='ytdb'
+        if vid!=None and vid[0:2] not in lvid2 and vid[0:1] not in lvid1 and vid not in lvid1:
+            warn(title=ttl,message='请重新输入')
+        else:
+            break
+    if vid==None:
+        return None
+    if vid[0:2]=='av' or vid[0:2]=='BV' or vid[0:2]=='bv':
+        url='https://www.bilibili.com/video/'+vid
+    elif vid[0:1] in lvid1:
+        url='https://www.bilibili.com/video/av'+vid
+    if vid[0:2]=='av':
+        avid=vid[2:]
+        url2='https://api.bilibili.com/x/web-interface/archive/related?aid='+avid
+        page2=requests.get(url2)
+        soup2=page2.json()
+    elif vid[0:1] in lvid1:
+        avid=vid
+        url2='https://api.bilibili.com/x/web-interface/archive/related?aid='+vid
+        page2=requests.get(url2)
+        soup2=page2.json()
+    elif vid[0:2]=='BV' or vid[0:2]=='bv':
+        url3='https://api.bilibili.com/x/web-interface/archive/related?bvid='+vid
+        page3=requests.get(url3)
+        soup2=page3.json()
+    code=soup2["code"]
+    if code!=0:
+        msge=soup2['message']
+        if msge=='啥都木有':
+            msge='视频不存在'
+        warn(title=ttl,message='由于 '+msge+'('+str(code)+') ，信息获取失败！')
+    else:
+        data=soup2['data']
+        if len(data)==0:
+            warn(title=ttl,message='无数据')
+        else:
+            outpt()
+            for i in data:
+                avid=str(i['aid'])
+                bvid=i['bvid']
+                tpn=i['tname']
+                tpid=str(i['tid'])
+                intr=i['desc']
+                titl=i['title']
+                uname=i['owner']['name']
+                uid=str(i['owner']['mid'])
+                stat=i['stat']
+                play=str(stat['view'])
+                danm=str(stat['danmaku'])
+                rpl=str(stat['reply'])
+                favo=str(stat['favorite'])
+                coin=str(stat['coin'])
+                shar=str(stat['share'])
+                dura='%02d:%02d'%divmod(i['duration'],60)
+                like=str(stat['like'])
+                url4=i['short_link_v2']
+                edt.insert(ist,'视频标题：'+titl+'\n视频AV号：av'+avid+'\n视频BV号：'+bvid+'\n视频简介：\n'+intr+'\n视频时长：'+dura \
+                        +'\n视频分区；id：'+tpn+'；'+tpid+'\n播放量：'+play+'\n点赞量：'+like+'\n收藏量：'+favo+'\n弹幕量：'+danm \
+                            +'\n评论量：'+rpl+'\n投币量：'+coin+'\n分享量：'+shar+'\n视频短链接：'+url4 \
+                            +'\nUP主昵称；UID：'+uname+'；'+uid)
+                edt.insert(ist,'\n————————————————————————————————————————————————\n')
+            edt.configure(state=db)
+def md14():
+    sid=str(ipti(title=ttl,prompt='输入B站音频AUID（不加au）'))
+    if sid==None:
+        return None
+    url='https://www.bilibili.com/audio/music-service-c/web/song/info?sid='+sid
+    page=requests.get(url)
+    soup=page.json()
+    code=soup['code']
+    if code!=0:
+        msge=soup['msg']
+        warn(title=ttl,message='出现错误：'+msge+'('+str(code)+')')
+    else:
+        data=soup['data']
+        url2='https://www.bilibili.com/audio/au'+sid
+        uid=data['uid']
+        uname=data['uname']
+        auth=data['author']
+        titl=data['title']
+        intr=data['intro']
+        avid=data['aid']
+        if avid==0:
+            avid,bvid='无','无'
+        else:
+            avid=str(avid)
+            bvid=data['bvid']
+        info(title=ttl,message='音频标题：'+titl+'\n音频简介：\n'+intr+'\n关联视频AV号：'+avid+'\n关联视频BV号：'+bvid \
+             +'\nUP主昵称：'+uname+'\nUP主UID：'+str(uid)+'\n音频链接：'+url2)
+def md15():
+    rid=str(ipti(title=ttl,prompt='输入直播间ID->'))
+    if rid==None:
+        return None
+    url='https://api.live.bilibili.com/room/v1/Room/get_info?room_id='+rid
+    page=requests.get(url)
+    soup=page.json()
+    code=soup['code']
+    if code!=0:
+        mesg=soup['message']
+        warn(title=ttl,message='发生错误：'+mesg+'('+str(code)+')')
+    else:
+        data=soup['data']
+        uid=str(data['uid'])
+        rid=str(data['room_id'])
+        if data['short_id']==0:
+            shortid='无短号'
+        else:
+            shortid=str(data['short_id'])
+        prid=data['parent_area_id']
+        prea=data['parent_area_name']
+        arid=data['area_id']
+        area=data['area_name']
+        titl=data['title']
+        livt=data['live_time']
+        if livt=='0000-00-00 00:00:00':
+            livt='未开播'
+        badgedict={'v_company':'机构认证：','v_person':'个人认证：'}
+        badge=data['new_pendants']['badge']
+        desc=data['description']
+        badg=''
+        if badge==None:
+            badg+='未认证'
+        else:
+            badg+=badgedict[badge['name']]+badge['desc']
+        info(title=ttl,message='直播间标题：'+titl+'\n直播间简介：\n'+desc+'\n开播时间：'+livt+'\n分区；代码：'+area+'；'+str(arid) \
+             +'\n父分区；代码：'+prea+'；'+str(prid)+'\n播主UID：'+str(uid)+'\n直播间号：'+rid+'\n直播间短号：'+shortid)
+def md16():
+    info(title=ttl,message='正在开发，敬请期待')
+def md17():
+    info(title=ttl,message='正在开发，敬请期待')
+def mdlu():
+    url='https://api.bilibili.com/x/space/myinfo?'
+    page=requests.get(url)
+    soup=page.json()
+    code=soup['code']
+    if code!=0:
+        msge=soup['message']
+        warn(title=ttl,message=msge+'('+str(code)+')')
+    else:
+        data=soup['data']
+        uid=str(data['mid'])
+        uname=data['name']
+        sex=data['sex']
+        ban=data['silence']
+        sign=data['sign']
+        lv=str(data['level'])
+        if ban==0:
+            ban='正常'
+        elif ban==1:
+            ban='被封禁'
+        vipsit=data['vip']['label']['text']
+        if vipsit=='':
+            vipsit='<未开通大会员或已过期>'
+        offic=data['official']['role']
+        offict=data['official']['title']
+        if offic==0:
+            offic='未认证'
+        elif 1<=offic<=2 or 7<=offic<=9:
+            offic='个人认证：'
+        elif 3<=offic<=6:
+            offic='机构认证：'
+        offic+=offict
+        coin=str(data['coins'])
+        birth=data['birthday']
+        if birth<0:
+            birthday='无生日数据'
+        else:
+            birthday=time.strftime('%Y-%m-%d',time.localtime(birth))
+        url2='https://api.bilibili.com/x/relation/stat?vmid='+uid
+        soup2=requests.get(url2).json()
+        fans=str(soup2['data']['follower'])
+        follow=str(soup2['data']['following'])
+        info(title=ttl,message='用户名：'+uname+'\nUID：'+uid+'\n性别：'+sex+'\n大会员状态：'+vipsit \
+                +'\n认证状态：'+offic+'\n账号状态：'+ban+'\n粉丝数：'+fans+'\n关注数：'+follow+'\n拥有硬币数量：'+coin \
+                +'\n签名：\n'+sign+'\n等级：'+lv+'\n生日：'+birthday+'\nB站空间：https://space.bilibili.com/'+uid)
+def mdlogin():
+    url4='https://api.bilibili.com/x/web-interface/nav?'
+    page4=requests.get(url4)
+    soup4=page4.json()
+    code4=soup4['code']
+    if code4==0:
+        data4=soup4['data']
+        uid=str(data4['mid'])
+        names=data4['uname']
+        info(title=ttl,message='您已经登录，无需重复操作。如需退出登录，重新打开程序即可。\n用户昵称：'+names+'\n用户UID：'+uid)
+    else:
+        url='https://passport.bilibili.com/x/passport-login/web/qrcode/generate?'
+        page=requests.get(url)
+        soup=page.json()
+        code=soup['code']
+        if code!=0:
+            msge=soup['message']
+            warn(title=ttl,message='发生错误：'+msge+'('+str(code)+')')
+        else:
+            qrcdurl=soup['data']['url']
+            qrcdk=soup['data']['qrcode_key']
+            url2='https://passport.bilibili.com/x/passport-login/web/qrcode/poll?qrcode_key='+qrcdk
+            ipt(title=ttl,prompt='请求已发送，请将下面的链接复制到手机浏览器后唤起B站（需安装并登录），复制完后可关闭此窗口\
+                （注意：有效期180秒！！）',initialvalue=qrcdurl)
+            page2=requests.get(url2)
+            soup2=page2.json()
+            code2=soup2['data']['code']
+            shuax=True
+            while code2!=0 and shuax and code2!=86038:
+                msg2=soup2['data']['message']
+                shuax=askoc(title=ttl,message='点击确定刷新状态。\n当前：'+msg2+'('+str(code2)+')\n点击取消中止')
+                page2=requests.get(url2)
+                soup2=page2.json()
+                code2=soup2['data']['code']
+            else:
+                if not shuax:
+                    return None
+                elif code2==86038:
+                    err(title=ttl,message='链接已失效！请保证操作时间不超过三分钟！！！')
+                else:
+                    requests.get(soup2['data']['url'])
+                    url4='https://api.bilibili.com/x/web-interface/nav?'
+                    page4=requests.get(url4)
+                    soup4=page4.json()
+                    code4=soup4['code']
+                    if code4!=0:
+                        msge4=soup4['message']
+                        err(title=ttl,message='登录失败！('+msge4+'-'+str(code4)+')')
+                    else:
+                        data4=soup4['data']
+                        uid=str(data4['mid'])
+                        names=data4['uname']
+                        info(title=ttl,message='登录成功！\n用户昵称：'+names+'\n用户UID：'+uid)
+def mdab():
+    info(title=ttl,message=about)
+def mdlg():
+    outpt()
+    edt.insert(ist,dl0)
+    edt.configure(state=db)
+def mdcc():
+    info(title=ttl,message='感谢使用。\n程序开发者：辰浅\n开发者QQ：2311804153\n未经授权，禁止盗用！！！')
+    loading.destroy()
+photo=tkinter.PhotoImage(file='ClaraCopied.png')
+il=tkinter.Label(loading,image=photo)
+il.pack(side=tkinter.LEFT)
+sl=label(loading,text='B站查询实用工具\n'+version,font=('楷体',12),fg='blue')
+sl.pack()
+sl1=label(loading,text='测试版',font=('楷体',15),fg='red')
+sl1.pack()
+about='''程序开发：浅色の漫天星辰
+开发者B站首页：https://space.bilibili.com/347752309
+开发者QQ：2311804153
+交流群：240742269
+程序版本：'''+version+'''
+更新时间：2023年6月9日
+目前此程序仍然处于开发阶段，若想关注后续更新，可关注作者QQ'''
+mpl={1:'查询用户信息',2:'查询昵称是否可用',3:'查询视频信息',4:'查询专栏信息',5:'查询番剧信息',6:'AV号转BV号',7:'BV号转AV号',
+8:'获取APP首页壁纸',9:'查询视频评论',10:'查询其他评论',11:'搜索视频（请先登录）',12:'搜索其他（请先登录）',13:'获取单视频推荐列表',
+14:'查询音频信息',15:'查询直播间信息（直播间ID）',16:'查询用户对应直播间信息',17:'查询小黑屋封禁公示','lu':'登录用户信息',
+'login':'登录（链接模拟扫码）','ab':'关于此程序','lg':'更新日志','cc':'退出'}
+loading.title(ttl)
+lvid1=[str(i) for i in range(-2,10)]
+info(title=ttl,message='欢迎使用'+ttl+'\n'+'作者B站首页：https://space.bilibili.com/347752309')
+b1=btn(loading,text=mpl[1],command=md1)
+b2=btn(loading,text=mpl[2],command=md2)
+b3=btn(loading,text=mpl[3],command=md3)
+b4=btn(loading,text=mpl[4],command=md4)
+b5=btn(loading,text=mpl[5],command=md05)
+b6=btn(loading,text=mpl[6],command=md6)
+b7=btn(loading,text=mpl[7],command=md7)
+b8=btn(loading,text=mpl[8],command=md8)
+b9=btn(loading,text=mpl[9],command=md9)
+b10=btn(loading,text=mpl[10],command=md10)
+b11=btn(loading,text=mpl[11],command=md11)
+b12=btn(loading,text=mpl[12],command=md12)
+b13=btn(loading,text=mpl[13],command=md13)
+b14=btn(loading,text=mpl[14],command=md14)
+b15=btn(loading,text=mpl[15],command=md15)
+b16=btn(loading,text=mpl[16],command=md16)
+b17=btn(loading,text=mpl[17],command=md17)
+blu=btn(loading,text=mpl['lu'],command=mdlu)
+blogin=btn(loading,text=mpl['login'],command=mdlogin)
+bab=btn(loading,text=mpl['ab'],command=mdab)
+blg=btn(loading,text=mpl['lg'],command=mdlg)
+bcc=btn(loading,text=mpl['cc'],command=mdcc)
+bl=[b1,b2,b3,b4,b5,b6,b7,b8,b9,b10,b11,b12,b13,b14,b15,b16,b17,blu,blogin,bab,blg,bcc]
+for n in bl:
+    n.pack()
+loading.iconify()
+loading.update()
+loading.deiconify()
+loading.mainloop()
